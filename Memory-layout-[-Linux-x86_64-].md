@@ -1,4 +1,3 @@
-# Memory layout [ Linux x86_64 ]
 From the upstream [documentation](https://github.com/torvalds/linux/blob/master/Documentation/x86/x86_64/mm.rst), we can see(we are going to verify also) that a program under execution looks like this, when kernel uses 4 level page tables, which is the case with most hardware.
 `========================================================================================================================
     Start addr    |   Offset   |     End addr     |  Size   | VM area description
