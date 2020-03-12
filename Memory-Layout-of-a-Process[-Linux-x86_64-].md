@@ -1,4 +1,7 @@
 From the upstream [documentation](https://github.com/torvalds/linux/blob/master/Documentation/x86/x86_64/mm.rst), we can see(we are going to verify also) that a program under execution looks like this, when kernel uses 4 level page tables, which is the case with most hardware.
+
+***
+
 ```
 ========================================================================================================================
     Start addr    |   Offset   |     End addr     |  Size   | VM area description 
@@ -46,14 +49,24 @@ ____________________________________________________________|___________________
  ffffffffffe00000 |   -2    MB | ffffffffffffffff |    2 MB | ... unused hole
 __________________|____________|__________________|_________|___________________________________________________________
 ```
+
+***
+
 Page tables are how virtual memory is implemented in modern hardware 
 
 To know more about them, read page on virtual memory
 
 We can see that the kernel is able to address a whopping 256 Tib but this is still less than the actual 64 bit address space. This is because, linux kernel only uses 48 bits for addressing and only 128 Tib is available for userspace, as the other 128 Tib is reserved for kernel, as you can see from above table.
 
+***
+
+
 *` 0000000000000000-00007fffffffffff [128 TiB] is the virtual memory reserved for loading program segments and for direct usage by the executing program.`
 
 *` ffff800000000000-ffffffffffffffff [128 TiB] is kernel space and userland programs cannot access them. It is shared between all processes since kernel memory space is necessary to make kernel services available to user processes and because changing page tables in every context switch is expensive. Mapping kernel memory to all user processes was an optimal solution to this problem.`
 
-We will see how this memory, which is available for the program is split into, when we analyze a program under execution using gdb and other tools available to us.
+We will see how this memory, which is available for the program is split into, when we analyze a program under execution using gdb and other tools available to us. 
+
+
+
+
