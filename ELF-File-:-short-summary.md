@@ -55,5 +55,7 @@ Segment headers are not necessary for program execution and are usually stripped
 
 Sections may contain raw data to be loaded into memory, e.g. .data, .text, etc. or metadata about other sections, that will be used by the linker, but disappear at runtime e.g. .symtab, .srttab, .rela.text
 
+all program code is contained in the text segment and .rodata holds read only data. We will look into elf segments in detail later
+
 ***
 
