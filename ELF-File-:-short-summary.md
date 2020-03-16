@@ -48,24 +48,24 @@ The following types are used for N-bit architectures (N=32,64, ElfN stands for E
    ELF header (Ehdr)
        The ELF header is described by the type Elf32_Ehdr or Elf64_Ehdr:
 
-           #define EI_NIDENT 16
+#define EI_NIDENT 16
 
-           typedef struct {
-               unsigned char e_ident[EI_NIDENT];
-               uint16_t      e_type;                //  object file type
-               uint16_t      e_machine;             //  required architecture for an individual file.
-               uint32_t      e_version;             //  identifies the file version [ is 1 for all in 2020 ]
-               ElfN_Addr     e_entry;               //  program entry, first instruction to get executed
-               ElfN_Off      e_phoff;               //  program header table's file offset in bytes
-               ElfN_Off      e_shoff;               //  section header table's file offset in bytes
-               uint32_t      e_flags;               //   processor-specific flags associated with the file [unused]
-               uint16_t      e_ehsize;              //  ELF header's size in bytes
-               uint16_t      e_phentsize;           //  size in bytes of one entry in the file's program  header  table
-               uint16_t      e_phnum;               //  number of entries in the program header table
-               uint16_t      e_shentsize;           //  a sections header's size in bytes
-               uint16_t      e_shnum;               //  number of entries in the section header table
-               uint16_t      e_shstrndx;            //  section header table index of the section name string table
-           } ElfN_Ehdr;
+typedef struct {
+        unsigned char e_ident[EI_NIDENT];
+        uint16_t      e_type;                //  object file type
+        uint16_t      e_machine;             //  required architecture for an individual file.
+        uint32_t      e_version;             //  identifies the file version [ is 1 for all in 2020 ]
+        ElfN_Addr     e_entry;               //  program entry, first instruction to get executed
+        ElfN_Off      e_phoff;               //  program header table's file offset in bytes
+        ElfN_Off      e_shoff;               //  section header table's file offset in bytes
+        uint32_t      e_flags;               //   processor-specific flags associated with the file [unused]
+        uint16_t      e_ehsize;              //  ELF header's size in bytes
+        uint16_t      e_phentsize;           //  size in bytes of one entry in the file's program  header  table
+        uint16_t      e_phnum;               //  number of entries in the program header table
+        uint16_t      e_shentsize;           //  a sections header's size in bytes
+        uint16_t      e_shnum;               //  number of entries in the section header table
+        uint16_t      e_shstrndx;            //  section header table index of the section name string table
+       } ElfN_Ehdr;
 ```
 #### Program Headers (Phdr)
 An  executable  or shared object file's program header table is an array of structures, each de‐
@@ -74,27 +74,27 @@ An  object  file segment contains one or more sections.  Program headers are mea
 executable and shared object files.  A file specifies its own program header size with  the  ELF
 header's  e_phentsize  and  e_phnum  members.
 ```
-           typedef struct {
-               uint32_t   p_type;
-               Elf32_Off  p_offset;
-               Elf32_Addr p_vaddr;
-               Elf32_Addr p_paddr;
-               uint32_t   p_filesz;
-               uint32_t   p_memsz;
-               uint32_t   p_flags;
-               uint32_t   p_align;
-           } Elf32_Phdr;
+typedef struct {
+        uint32_t   p_type;
+        Elf32_Off  p_offset;
+        Elf32_Addr p_vaddr;
+        Elf32_Addr p_paddr;
+        uint32_t   p_filesz;
+        uint32_t   p_memsz;
+        uint32_t   p_flags;
+        uint32_t   p_align;
+        } Elf32_Phdr;
 
-           typedef struct {
-               uint32_t   p_type;     // header type [can be load, interpreter path, etc]
-               uint32_t   p_flags;    // segment permissions to be set on loading
-               Elf64_Off  p_offset;   // offset of the segment in bytes from start of the file
-               Elf64_Addr p_vaddr;    // virtual address in which the segment should be loaded
-               Elf64_Addr p_paddr;    // physical address of segment in ram [ ignored ]
-               uint64_t   p_filesz;   // size in bytes of the segment in disk
-               uint64_t   p_memsz;    // size in bytes of the segment in memory
-               uint64_t   p_align;    // value to which the segments are aligned in memory and in the file
-           } Elf64_Phdr;
+typedef struct {
+        uint32_t   p_type;     // header type [can be load, interpreter path, etc]
+        uint32_t   p_flags;    // segment permissions to be set on loading
+        Elf64_Off  p_offset;   // offset of the segment in bytes from start of the file
+        Elf64_Addr p_vaddr;    // virtual address in which the segment should be loaded
+        Elf64_Addr p_paddr;    // physical address of segment in ram [ ignored ]
+        uint64_t   p_filesz;   // size in bytes of the segment in disk
+        uint64_t   p_memsz;    // size in bytes of the segment in memory
+        uint64_t   p_align;    // value to which the segments are aligned in memory and in the file
+        } Elf64_Phdr;
 ```
 
 #### Section header (Shdr)
@@ -108,7 +108,7 @@ Sections and segments are important parts of an elf file. They are related but n
 
 ***
 
-note:Loadable process segments must have congruent values for p_vaddr and  p_offset, modulo  the  page size.  Values of zero and one mean no alignment is required.  Otherwise, p_align should be a positive, integral power of two, and  p_vaddr  should  equal p_offset, modulo p_align.
+NOTE: Loadable process segments must have congruent values for p_vaddr and  p_offset, modulo  the  page size.  Values of zero and one mean no alignment is required.  Otherwise, p_align should be a positive, integral power of two, and  p_vaddr  should  equal p_offset, modulo p_align.
 
 ***
 
