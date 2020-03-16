@@ -73,13 +73,6 @@ scribing a segment or other information the system needs to prepare the program 
 An  object  file segment contains one or more sections.  Program headers are meaningful only for
 executable and shared object files.  A file specifies its own program header size with  the  ELF
 header's  e_phentsize  and  e_phnum  members.
-#### Section header (Shdr)
-A file's section header table lets one locate all the file's sections.  The section header table
-is an array of Elf32_Shdr or Elf64_Shdr structures.  The ELF header's e_shoff member  gives  the
-byte  offset from the beginning of the file to the section header table.  e_shnum holds the num‐
-ber of entries the section header table contains.  e_shentsize holds the size in bytes  of  each
-entry. 
-
 ```
            typedef struct {
                uint32_t   p_type;
@@ -103,6 +96,14 @@ entry.
                uint64_t   p_align;    // value to which the segments are aligned in memory and in the file
            } Elf64_Phdr;
 ```
+
+#### Section header (Shdr)
+A file's section header table lets one locate all the file's sections.  The section header table
+is an array of Elf32_Shdr or Elf64_Shdr structures.  The ELF header's e_shoff member  gives  the
+byte  offset from the beginning of the file to the section header table.  e_shnum holds the num‐
+ber of entries the section header table contains.  e_shentsize holds the size in bytes  of  each
+entry. 
+
 Sections and segments are important parts of an elf file. They are related but not the same.
 
 ***
