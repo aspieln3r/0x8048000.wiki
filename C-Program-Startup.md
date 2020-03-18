@@ -9,3 +9,5 @@ That means, the shell has to pass the pathname of the binary, and environment va
 https://code.woboq.org/userspace/glibc/sysdeps/x86_64/start.S.html
 https://eli.thegreenplace.net/2012/08/13/how-statically-linked-programs-run-on-linux
 http://dustin.schultz.io/how-is-glibc-loaded-at-runtime.html
+
+auxiliary vector:https://lwn.net/Articles/519085/
