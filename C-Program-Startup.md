@@ -11,3 +11,4 @@ https://eli.thegreenplace.net/2012/08/13/how-statically-linked-programs-run-on-l
 http://dustin.schultz.io/how-is-glibc-loaded-at-runtime.html
 
 auxiliary vector:https://lwn.net/Articles/519085/
+http://refspecs.linuxfoundation.org/ELF/zSeries/lzsabi0_zSeries/x895.html
