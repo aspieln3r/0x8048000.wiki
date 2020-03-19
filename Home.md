@@ -6,3 +6,4 @@
 * C program startup
 * An actual binary file [ what's inside even though main() is empty? ]
    * Static linking and dynamic linking
+* [Dynamic Linker](https://github.com/aspieln3r/spergland/wiki/Dynamic-Linker)
