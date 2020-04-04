@@ -126,6 +126,8 @@ all program code is contained in the text segment and .rodata holds read only da
 ***
 #### Types of Sections 
 From the elf manpage,
+
+
        .bss      This section holds uninitialized data that contributes to
                  the program's memory image.  By definition, the system ini‐
                  tializes the data with zeros when the program begins to
