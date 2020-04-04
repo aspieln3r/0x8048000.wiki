@@ -97,6 +97,66 @@ typedef struct {
         } Elf64_Phdr;
 ```
 
+#### Types of Program Headers
+From the elf man page,
+
+
+                 PT_NULL     The array element is unused and the other mem‐
+                             bers' values are undefined.  This lets the pro‐
+                             gram header have ignored entries.
+
+                 PT_LOAD     The array element specifies a loadable segment,
+                             described by p_filesz and p_memsz.  The bytes
+                             from the file are mapped to the beginning of
+                             the memory segment.  If the segment's memory
+                             size p_memsz is larger than the file size
+                             p_filesz, the "extra" bytes are defined to hold
+                             the value 0 and to follow the segment's ini‐
+                             tialized area.  The file size may not be larger
+                             than the memory size.  Loadable segment entries
+                             in the program header table appear in ascending
+                             order, sorted on the p_vaddr member.
+
+                 PT_DYNAMIC  The array element specifies dynamic linking
+                             information.
+
+                 PT_INTERP   The array element specifies the location and
+                             size of a null-terminated pathname to invoke as
+                             an interpreter.  This segment type is meaning‐
+                             ful only for executable files (though it may
+                             occur for shared objects).  However it may not
+                             occur more than once in a file.  If it is
+                             present, it must precede any loadable segment
+                             entry.
+
+                 PT_NOTE     The array element specifies the location of
+                             notes (ElfN_Nhdr).
+
+                 PT_SHLIB    This segment type is reserved but has unspeci‐
+                             fied semantics.  Programs that contain an array
+                             element of this type do not conform to the ABI.
+
+                 PT_PHDR     The array element, if present, specifies the
+                             location and size of the program header table
+                             itself, both in the file and in the memory
+                             image of the program.  This segment type may
+                             not occur more than once in a file.  Moreover,
+                             it may occur only if the program header table
+                             is part of the memory image of the program.  If
+                             it is present, it must precede any loadable
+                             segment entry.
+
+                 PT_LOPROC, PT_HIPROC
+                             Values in the inclusive range [PT_LOPROC,
+                             PT_HIPROC] are reserved for processor-specific
+                             semantics.
+
+                 PT_GNU_STACK
+                             GNU extension which is used by the Linux kernel
+                             to control the state of the stack via the flags
+                             set in the p_flags member.
+
+
 #### Section header (Shdr)
 A file's section header table lets one locate all the file's sections.  The section header table
 is an array of Elf32_Shdr or Elf64_Shdr structures.  The ELF header's e_shoff member  gives  the
