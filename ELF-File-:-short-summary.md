@@ -1,9 +1,9 @@
 ### ELF Structure
 ```
             +-------------------+----------------------+
-            | ELF header        |---+                  |
-+---------> +-------------------+   | e_phoff          |
-|           | Program header 1  |<--+                  | e_phentsize * e_phnum
+/-----------| ELF header        |---\                  |
++---------> +-------------------+<--+ e_phoff          |
+|           | Program header 1  |                      | e_phentsize * e_phnum
 |           +-------------------+                      |
 |           | Program header 2  |                      |
 |           +-------------------+                      |
@@ -21,7 +21,7 @@
 | Header    +-------------------+      |  |
 |           | Section header 1  |------+  |sh_offset
 | Table     +-------------------+         |
-+-----------| Section header 2  |---------+
++---------->| Section header 2  |---------+
             +-------------------+
 ```
 #### ELF Header
