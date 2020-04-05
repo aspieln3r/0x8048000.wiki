@@ -106,3 +106,123 @@ so where is main()?
 So, main is not executed first even though that's how they usually teach in a beginner C programming class.
 program execution starts at _start and from there, after execution lot of glibc initialisation code, program control is passed to main and main returns to the caller function `__libc_start_main()` and then the program executes some finalisation code before finally calling exit() systemcall and at this point, program exits.
 so that's why even a simple program that doesn't do anything takes up 16304 bytes.
+
+We can see rest of the sections of the file using readelf
+
+Section headers
+```
+>> readelf test -S
+There are 27 section headers, starting at offset 0x38f0:
+
+Section Headers:
+  [Nr] Name              Type             Address           Offset
+       Size              EntSize          Flags  Link  Info  Align
+  [ 0]                   NULL             0000000000000000  00000000
+       0000000000000000  0000000000000000           0     0     0
+  [ 1] .interp           PROGBITS         00000000000002a8  000002a8
+       000000000000001c  0000000000000000   A       0     0     1
+  [ 2] .note.gnu.build-i NOTE             00000000000002c4  000002c4
+       0000000000000024  0000000000000000   A       0     0     4
+  [ 3] .note.ABI-tag     NOTE             00000000000002e8  000002e8
+       0000000000000020  0000000000000000   A       0     0     4
+  [ 4] .gnu.hash         GNU_HASH         0000000000000308  00000308
+       000000000000001c  0000000000000000   A       5     0     8
+  [ 5] .dynsym           DYNSYM           0000000000000328  00000328
+       0000000000000090  0000000000000018   A       6     1     8
+  [ 6] .dynstr           STRTAB           00000000000003b8  000003b8
+       000000000000007d  0000000000000000   A       0     0     1
+  [ 7] .gnu.version      VERSYM           0000000000000436  00000436
+       000000000000000c  0000000000000002   A       5     0     2
+  [ 8] .gnu.version_r    VERNEED          0000000000000448  00000448
+       0000000000000020  0000000000000000   A       6     1     8
+  [ 9] .rela.dyn         RELA             0000000000000468  00000468
+       00000000000000c0  0000000000000018   A       5     0     8
+  [10] .init             PROGBITS         0000000000001000  00001000
+       000000000000001b  0000000000000000  AX       0     0     4
+  [11] .text             PROGBITS         0000000000001020  00001020
+       0000000000000175  0000000000000000  AX       0     0     16
+  [12] .fini             PROGBITS         0000000000001198  00001198
+       000000000000000d  0000000000000000  AX       0     0     4
+  [13] .rodata           PROGBITS         0000000000002000  00002000
+       0000000000000004  0000000000000004  AM       0     0     4
+  [14] .eh_frame_hdr     PROGBITS         0000000000002004  00002004
+       000000000000002c  0000000000000000   A       0     0     4
+  [15] .eh_frame         PROGBITS         0000000000002030  00002030
+       00000000000000b0  0000000000000000   A       0     0     8
+  [16] .init_array       INIT_ARRAY       0000000000003e28  00002e28
+       0000000000000008  0000000000000008  WA       0     0     8
+  [17] .fini_array       FINI_ARRAY       0000000000003e30  00002e30
+       0000000000000008  0000000000000008  WA       0     0     8
+  [18] .dynamic          DYNAMIC          0000000000003e38  00002e38
+       00000000000001a0  0000000000000010  WA       6     0     8
+  [19] .got              PROGBITS         0000000000003fd8  00002fd8
+       0000000000000028  0000000000000008  WA       0     0     8
+  [20] .got.plt          PROGBITS         0000000000004000  00003000
+       0000000000000018  0000000000000008  WA       0     0     8
+  [21] .data             PROGBITS         0000000000004018  00003018
+       0000000000000010  0000000000000000  WA       0     0     8
+  [22] .bss              NOBITS           0000000000004028  00003028
+       0000000000000008  0000000000000000  WA       0     0     1
+  [23] .comment          PROGBITS         0000000000000000  00003028
+       0000000000000020  0000000000000001  MS       0     0     1
+  [24] .symtab           SYMTAB           0000000000000000  00003048
+       00000000000005b8  0000000000000018          25    43     8
+  [25] .strtab           STRTAB           0000000000000000  00003600
+       00000000000001f7  0000000000000000           0     0     1
+  [26] .shstrtab         STRTAB           0000000000000000  000037f7
+       00000000000000f9  0000000000000000           0     0     1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  l (large), p (processor specific)
+```
+Program Headers
+```
+ >> readelf test -l
+
+Elf file type is DYN (Shared object file)
+Entry point 0x1020
+There are 11 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset             VirtAddr           PhysAddr
+                 FileSiz            MemSiz              Flags  Align
+  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040
+                 0x0000000000000268 0x0000000000000268  R      0x8
+  INTERP         0x00000000000002a8 0x00000000000002a8 0x00000000000002a8
+                 0x000000000000001c 0x000000000000001c  R      0x1
+      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]
+  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000
+                 0x0000000000000528 0x0000000000000528  R      0x1000
+  LOAD           0x0000000000001000 0x0000000000001000 0x0000000000001000
+                 0x00000000000001a5 0x00000000000001a5  R E    0x1000
+  LOAD           0x0000000000002000 0x0000000000002000 0x0000000000002000
+                 0x00000000000000e0 0x00000000000000e0  R      0x1000
+  LOAD           0x0000000000002e28 0x0000000000003e28 0x0000000000003e28
+                 0x0000000000000200 0x0000000000000208  RW     0x1000
+  DYNAMIC        0x0000000000002e38 0x0000000000003e38 0x0000000000003e38
+                 0x00000000000001a0 0x00000000000001a0  RW     0x8
+  NOTE           0x00000000000002c4 0x00000000000002c4 0x00000000000002c4
+                 0x0000000000000044 0x0000000000000044  R      0x4
+  GNU_EH_FRAME   0x0000000000002004 0x0000000000002004 0x0000000000002004
+                 0x000000000000002c 0x000000000000002c  R      0x4
+  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000
+                 0x0000000000000000 0x0000000000000000  RW     0x10
+  GNU_RELRO      0x0000000000002e28 0x0000000000003e28 0x0000000000003e28
+                 0x00000000000001d8 0x00000000000001d8  R      0x1
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .interp 
+   02     .interp .note.gnu.build-id .note.ABI-tag .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn 
+   03     .init .text .fini 
+   04     .rodata .eh_frame_hdr .eh_frame 
+   05     .init_array .fini_array .dynamic .got .got.plt .data .bss 
+   06     .dynamic 
+   07     .note.gnu.build-id .note.ABI-tag 
+   08     .eh_frame_hdr 
+   09     
+   10     .init_array .fini_array .dynamic .got 
+```
