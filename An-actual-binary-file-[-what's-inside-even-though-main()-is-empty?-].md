@@ -6,7 +6,7 @@ int main()
 ```
 size of this program, which apparently does nothing is 16304 bytes, and you can see that by
 ```
-$wc -c test   
+$ wc -c test   
 16304 test
 ```
 and if you execute it, you can indeed see that it does well, nothing. Or, it's doing anything?
@@ -36,7 +36,7 @@ now that you know something about elf files, we are going to inspect an actual u
 
 readelf is a small utility to inspect elf files and the contained information in them. In a 64 bit system, the first 64 bytes of elf file is reserved for the elf header. We can see the header file through hexdump.
 ```
-$hexdump test -C | head -n4
+$ hexdump test -C | head -n4
 00000000  7f 45 4c 46 02 01 01 00  00 00 00 00 00 00 00 00  |.ELF............|
 00000010  03 00 3e 00 01 00 00 00  20 10 00 00 00 00 00 00  |..>..... .......|
 00000020  40 00 00 00 00 00 00 00  f0 38 00 00 00 00 00 00  |@........8......|
@@ -44,7 +44,7 @@ $hexdump test -C | head -n4
 ```
 you can see what each byte mean easily by going to (wikipedia)[https://en.wikipedia.org/wiki/Executable_and_Linkable_Format], or you can use readelf
 ```
-$readelf test -h                    
+$ readelf test -h                    
 ELF Header:
   Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
   Class:                             ELF64
@@ -69,7 +69,7 @@ ELF Header:
 here, `Entry point address:               0x1020` gives us the programs entry point. ie, the first instruction to be executed. 0x1020 is the address offset from the beginning of the file. 
 We are going to disassemble out test elf binary and see what's stored in 0x1020
 ```
-$objdump test -d
+$ objdump test -d
 
 test:     file format elf64-x86-64
 
