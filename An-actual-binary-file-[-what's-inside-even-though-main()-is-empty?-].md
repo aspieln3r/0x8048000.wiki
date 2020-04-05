@@ -91,7 +91,7 @@ Disassembly of section .text:
     104e:	f4                   	hlt    
     104f:	90                   	nop
 ```
-rest of the file, I omit here, for brevity.
+rest of the file, I omit here for brevity.
 so where is main()?
 ```
 ...
