@@ -21,14 +21,16 @@ In both cases, we can say the program gets executed. What makes a file executabl
 
 If we run `file` command on an executable file like `/bin/ls`, we will get something like this
 `/bin/ls: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=4fef2dc9762eb7d4593f402a65cc02bb3d4c48de, for GNU/Linux 3.2.0, stripped`
-on on an image file, something like this
+
+On on an image file, something like this
 `renamed_png: PNG image data, 780 x 780, 8-bit/color RGBA, non-interlaced`
+
 How file detects the file type without looking at extension?
 
 Well, it does so by looking at the [magic number](https://en.wikipedia.org/wiki/File_format#Magic_number) 
 there are special magic number for each file type and in our case, the executable files conform to the [elf-standard](www.skyfree.org/linux/references/ELF_Format.pdf)
 
-GCC will be giving us the final program as an elf file after compiling and linking it against glinbc in a GNU/Linux system. It will add lot of additional code and execution doesn't really start at main() as we first thought. So, now we know that the file should be an elf file if you want to execute it directly on cpu, in linux. The elf specification allows the operating system to interpret its underlying machine instructions correctly and it provides the kernel with lot of additional information about the file as well, such as what's the program entry, what all library files should be loaded dynamically, etc. 
+GCC will be giving us the final program as an elf file after compiling and linking it against glibc in a GNU/Linux system. It will add lot of additional code and execution doesn't really start at main() as we first thought. So, now we know that the file should be an elf file if you want to execute it directly on cpu, in linux. The elf specification allows the operating system to interpret its underlying machine instructions correctly and it provides the kernel with lot of additional information about the file as well, such as what's the program entry, what all library files should be loaded dynamically, etc. 
 
 To read more about elf files, read this [page](https://github.com/aspieln3r/spergland/wiki/ELF-File-:-short-summary) or run man elf in your terminal.
 
@@ -42,7 +44,7 @@ $ hexdump test -C | head -n4
 00000020  40 00 00 00 00 00 00 00  f0 38 00 00 00 00 00 00  |@........8......|
 00000030  00 00 00 00 40 00 38 00  0b 00 40 00 1b 00 1a 00  |....@.8...@.....|
 ```
-you can see what each byte mean easily by going to (wikipedia)[https://en.wikipedia.org/wiki/Executable_and_Linkable_Format], or you can use readelf
+you can see what each byte mean easily by going to [wikipedia](https://en.wikipedia.org/wiki/Executable_and_Linkable_Format), or you can use readelf
 ```
 $ readelf test -h                    
 ELF Header:
