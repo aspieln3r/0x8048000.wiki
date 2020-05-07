@@ -28,7 +28,7 @@ On on an image file, something like this
 How `file` detects the file type without looking at extension?
 
 Well, it does so by looking at the [magic number](https://en.wikipedia.org/wiki/File_format#Magic_number) 
-there are special magic number for each file type and in our case, the executable files conform to the [elf-standard](www.skyfree.org/linux/references/ELF_Format.pdf). Magic file alone will not allow a file to be executed successfully.
+there are special magic number for each file type and in our case, the executable files conform to the [elf-standard](www.skyfree.org/linux/references/ELF_Format.pdf). Magic number alone will not allow a file to be executed successfully.
 
 GCC will be giving us the final program as an elf file after compiling and linking it against glibc in a GNU/Linux system. It will add lot of additional code and execution doesn't really start at main() as we first thought. So, now we know that the file should be an elf file if you want to execute it directly on cpu, in linux. The elf specification allows the operating system to interpret its underlying machine instructions correctly and it provides the kernel with lot of additional information about the file as well, such as what's the program entry, what all library files should be loaded dynamically, etc. 
 
