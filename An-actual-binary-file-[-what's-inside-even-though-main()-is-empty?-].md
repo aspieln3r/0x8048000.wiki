@@ -13,7 +13,7 @@ and if you execute it, you can indeed see that it does well, nothing. Or, it's d
 
 We can see that the program returned `0` as exit code, even though we didn't explicitly made it return anything. If we modify definition on main to make it `void main(){}`, we can see that it returns a non zero value. Why is this behaviour? Who is returning those values? 
 
-In the first case, the behaviour is defined in the C standard specification. If declaration is int main, upon reaching end, the function will return zero. The compiler will add the code to return zero. What else might be the compiler adding in both cases? Why program with void main returns a non integer?
+In the first case, the behaviour is defined in the C standard specification. If declaration is int main, upon reaching end, the function will return zero by default if a return statement is not given. The compiler will add the code to return zero. What else might be the compiler adding in both cases? Why program with void main returns a non integer?
 
 void main behaviour is undefined. ie, the return value can be anything and it doesn't have any meaning.
 
@@ -25,10 +25,10 @@ If we run `file` command on an executable file like `/bin/ls`, we will get somet
 On on an image file, something like this
 `renamed_png: PNG image data, 780 x 780, 8-bit/color RGBA, non-interlaced`
 
-How file detects the file type without looking at extension?
+How `file` detects the file type without looking at extension?
 
 Well, it does so by looking at the [magic number](https://en.wikipedia.org/wiki/File_format#Magic_number) 
-there are special magic number for each file type and in our case, the executable files conform to the [elf-standard](www.skyfree.org/linux/references/ELF_Format.pdf)
+there are special magic number for each file type and in our case, the executable files conform to the [elf-standard](www.skyfree.org/linux/references/ELF_Format.pdf). Magic file alone will not allow a file to be executed successfully.
 
 GCC will be giving us the final program as an elf file after compiling and linking it against glibc in a GNU/Linux system. It will add lot of additional code and execution doesn't really start at main() as we first thought. So, now we know that the file should be an elf file if you want to execute it directly on cpu, in linux. The elf specification allows the operating system to interpret its underlying machine instructions correctly and it provides the kernel with lot of additional information about the file as well, such as what's the program entry, what all library files should be loaded dynamically, etc. 
 
