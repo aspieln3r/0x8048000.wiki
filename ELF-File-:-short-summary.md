@@ -24,7 +24,7 @@
 +---------->| Section header 2  |---------+
             +-------------------+
 ```
-![elf structure](https://imgur.com/a/oxrzXci)
+![elf structure](https://i.imgur.com/y2DxmA8.png)
 #### ELF Header
 An executable file using the ELF file format consists of an ELF header, followed  by  a  program
 header table or a section header table, or both.  The ELF header is always at offset zero of the
