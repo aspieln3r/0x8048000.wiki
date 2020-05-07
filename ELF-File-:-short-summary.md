@@ -1,3 +1,5 @@
+### What is ELF
+Executable and Linkable Format, is a common standard file format for executable files, object code, shared libraries, and core dumps. By design, ELF is cross platform and is not tied to any operating system. ELF counterpart in windows world is the Portable Executable (PE), whereas in macos, the preffered executable format is mach-o.
 ### ELF Structure
 ```
             +-------------------+----------------------+
