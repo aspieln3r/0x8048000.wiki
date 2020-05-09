@@ -155,9 +155,13 @@ From the elf man page,
                              semantics.
 
                  PT_GNU_STACK
-                             GNU extension which is used by the Linux kernel
-                             to control the state of the stack via the flags
-                             set in the p_flags member.
+                             This p_flags member specifies the permissions on
+                             the segment containing the stack and is used to 
+                             indicate wether the stack should be executable. 
+                             The absense of this header indicates that the stack
+                             will be executable.
+
+
 
 
 #### Section header (Shdr)
