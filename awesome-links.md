@@ -1,1 +1,7 @@
+Data alignment and cache lines
 http://web.archive.org/web/20150419084229/https://www.ibm.com/developerworks/library/pa-dalign/
+https://www.usenix.org/legacy/publications/library/proceedings/als00/2000papers/papers/full_papers/sears/sears_html/index.html
+https://en.wikipedia.org/wiki/Cache_placement_policies
+https://akkadia.org/drepper/cpumemory.pdf
+https://danluu.com/3c-conflict/#fnref:M
+
