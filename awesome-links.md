@@ -10,3 +10,6 @@ https://akkadia.org/drepper/cpumemory.pdf
 https://danluu.com/3c-conflict/#fnref:M
 
 http://igoro.com/archive/gallery-of-processor-cache-effects/
+
+Linux system calls guide
+https://blog.packagecloud.io/eng/2016/04/05/the-definitive-guide-to-linux-system-calls
