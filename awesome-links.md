@@ -13,3 +13,5 @@ http://igoro.com/archive/gallery-of-processor-cache-effects/
 
 Linux system calls guide
 https://blog.packagecloud.io/eng/2016/04/05/the-definitive-guide-to-linux-system-calls
+
+https://blog.yossarian.net/2020/06/13/How-x86_64-addresses-memory
