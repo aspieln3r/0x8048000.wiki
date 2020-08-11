@@ -19,9 +19,9 @@ http://refspecs.linuxfoundation.org/ELF/zSeries/lzsabi0_zSeries/x895.html
 
 memory layout on entry to start
 ```
-lower address
-+-------------------------------------------+
-| argc                                      |  <- rsp
+                                              lower address
++-------------------------------------------+ <- rsp
+| argc                                      |  
 +-------------------------------------------+
 | *argv [array of pointers]                 |
 +-------------------------------------------+
@@ -43,6 +43,6 @@ lower address
 +-------------------------------------------+
 | 0x0                                       |
 +-------------------------------------------+
-| inaccessible                              |  higher address
-+-------------------------------------------+
+| inaccessible                              |  
++-------------------------------------------+  higher address
 ```
