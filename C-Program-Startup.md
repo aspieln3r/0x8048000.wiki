@@ -16,3 +16,32 @@ http://dustin.schultz.io/how-is-glibc-loaded-at-runtime.html
 auxiliary vector : https://lwn.net/Articles/519085/
 
 http://refspecs.linuxfoundation.org/ELF/zSeries/lzsabi0_zSeries/x895.html
+
+memory layout on entry to start
+
+lower address
++-------------------------------------------+
+| argc                                      |  <- rsp
++-------------------------------------------+
+| *argv [array of pointers]                 |
++-------------------------------------------+
+| 0x0                                       |
++-------------------------------------------+
+| *envp [array of pointers]                 |
++-------------------------------------------+
+| 0x0                                       |                      
++-------------------------------------------+                      
+| auxiliary vector[8 byte key:8 byte value] |                      
++-------------------------------------------+                      
+| 0x0                                       |                      
++-------------------------------------------+                      
+| 0x0                                       |                      
++-------------------------------------------+                      
+| argv string table                         |                      
++-------------------------------------------+                      
+| env string table                          |
++-------------------------------------------+
+| 0x0                                       |
++-------------------------------------------+
+| inaccessible                              |  higher address
++-------------------------------------------+
