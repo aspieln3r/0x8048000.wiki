@@ -6,6 +6,7 @@ execve() has the following prototype in unistd.h
 int execve(const char *pathname, char *const argv[], char *const envp[]);
 
 That means, the shell has to pass the pathname of the binary, and environment variables along with the arguments through argv to the function. It will then set up a stack for you, and push onto it argc, argv, and envp. The file descriptions 0, 1, and 2, (stdin, stdout, stderr), are left to whatever the shell set them to. The loader then sets up the memory using information from the tables embedded in the elf file. Then it passes flow of control to the _start() function, whose address will be given in the elf header field. We will analyse a binary file in the coming parts.
+
 https://code.woboq.org/userspace/glibc/sysdeps/x86_64/start.S.html
 
 https://eli.thegreenplace.net/2012/08/13/how-statically-linked-programs-run-on-linux
